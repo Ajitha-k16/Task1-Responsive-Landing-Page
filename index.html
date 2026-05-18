@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modern Business Website</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* FIX SCROLL POSITION */
+
+section{
+    scroll-margin-top:100px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#8b5cf6,#06b6d4);
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+/* ================= NAVBAR ================= */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    transition:0.4s;
+}
+
+header.scrolled{
+    background:rgba(15,23,42,0.95);
+    backdrop-filter:blur(12px);
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:800;
+    background:linear-gradient(45deg,#06b6d4,#8b5cf6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:0%;
+    height:3px;
+    background:linear-gradient(45deg,#06b6d4,#8b5cf6);
+    transition:0.4s;
+    border-radius:10px;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.menu-btn{
+    display:none;
+    font-size:2rem;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:120px 8% 60px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Animated Background */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.4;
+    filter:blur(10px);
+    animation:float 6s infinite alternate;
+}
+
+.circle1{
+    width:220px;
+    height:220px;
+    background:#8b5cf6;
+    top:10%;
+    left:-70px;
+}
+
+.circle2{
+    width:250px;
+    height:250px;
+    background:#06b6d4;
+    right:-80px;
+    bottom:10%;
+}
+
+.circle3{
+    width:120px;
+    height:120px;
+    background:#f59e0b;
+    top:50%;
+    left:45%;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(30px);
+    }
+}
+
+.hero-container{
+    max-width:1200px;
+    width:100%;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.hero-text h3{
+    color:#38bdf8;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.hero-text h1{
+    font-size:4rem;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.hero-text span{
+    background:linear-gradient(45deg,#06b6d4,#8b5cf6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    max-width:850px;
+    margin:auto;
+    color:#cbd5e1;
+    line-height:1.9;
+    font-size:1.1rem;
+}
+
+.hero-buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn-primary{
+    background:linear-gradient(45deg,#06b6d4,#8b5cf6);
+    color:white;
+    box-shadow:0 10px 25px rgba(139,92,246,0.4);
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+}
+
+.btn-secondary{
+    border:2px solid #38bdf8;
+    color:white;
+}
+
+.btn-secondary:hover{
+    background:#38bdf8;
+    color:#0f172a;
+}
+
+/* ================= ABOUT ================= */
+
+.dashboard{
+    padding:100px 8%;
+}
+
+.glass-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+
+.glass-card::before{
+    content:'';
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:linear-gradient(#8b5cf6,#06b6d4);
+    border-radius:50%;
+    top:-70px;
+    right:-70px;
+    opacity:0.3;
+}
+
+.card-title{
+    font-size:2.5rem;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.dashboard-text{
+    text-align:center;
+    color:#cbd5e1;
+    line-height:1.8;
+    max-width:900px;
+    margin:auto;
+}
+
+.card-boxes{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.box{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.4s;
+}
+
+.box:hover{
+    transform:translateY(-10px);
+    background:rgba(255,255,255,0.15);
+}
+
+.box h2{
+    font-size:2rem;
+    color:#38bdf8;
+}
+
+.box p{
+    margin-top:10px;
+    color:#d1d5db;
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+    padding:100px 8%;
+    background:#111827;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:70px;
+}
+
+.section-title span{
+    color:#38bdf8;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.feature-card{
+    background:rgba(255,255,255,0.05);
+    border-radius:25px;
+    padding:35px;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+    background:linear-gradient(145deg,#1e293b,#111827);
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+.feature-card h3{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+.feature-card p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    padding:100px 8%;
+    text-align:center;
+}
+
+.contact-box{
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    padding:50px;
+    border-radius:30px;
+}
+
+.contact-box h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+.contact-box p{
+    color:#cbd5e1;
+    margin-bottom:15px;
+    font-size:1.05rem;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0b1120;
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:80px;
+        right:-100%;
+        width:260px;
+        height:100vh;
+        background:#111827;
+        flex-direction:column;
+        padding:50px 30px;
+        transition:0.4s;
+    }
+
+    .nav-links.active{
+        right:0;
+    }
+
+    .hero-text h1{
+        font-size:2.5rem;
+    }
+
+    .section-title{
+        font-size:2.2rem;
+    }
+
+    .contact-box{
+        padding:35px 25px;
+    }
+}
+
+@media(max-width:480px){
+
+    .hero-text h1{
+        font-size:2rem;
+    }
+
+    .hero-text p{
+        font-size:0.95rem;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header id="header">
+
+    <nav class="navbar">
+
+        <div class="logo">My Website</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- ================= HOME ================= -->
+
+<section class="hero" id="home">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+    <div class="hero-container">
+
+        <div class="hero-text">
+
+            <h3>CREATIVE DIGITAL AGENCY</h3>
+
+            <h1>
+                Build Your <span>Modern Business Website</span>
+            </h1>
+
+            <p>
+                We create beautiful, responsive and interactive websites with modern UI/UX designs, smooth animations, mobile responsiveness and advanced web functionalities to help your business grow online.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Get Started</a>
+                <a href="#" class="btn btn-secondary">Explore More</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="dashboard" id="about">
+
+    <div class="glass-card">
+
+        <h2 class="card-title">About Our Company</h2>
+
+        <p class="dashboard-text">
+            We are a creative digital agency focused on building modern, responsive and interactive business websites. 
+            Our team creates beautiful UI/UX designs with smooth animations, fast performance and mobile-friendly layouts 
+            that help businesses grow online and attract more customers.
+        </p>
+
+        <div class="card-boxes">
+
+            <div class="box">
+                <h2>250+</h2>
+                <p>Projects Completed</p>
+            </div>
+
+            <div class="box">
+                <h2>100%</h2>
+                <p>Client Satisfaction</p>
+            </div>
+
+            <div class="box">
+                <h2>24/7</h2>
+                <p>Customer Support</p>
+            </div>
+
+            <div class="box">
+                <h2>Modern</h2>
+                <p>UI Design</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features" id="features">
+
+    <h2 class="section-title">
+        Our <span>Features</span>
+    </h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>Responsive Design</h3>
+            <p>
+                Websites look perfect on desktop, mobile and tablet devices with fully responsive layouts.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Modern UI/UX</h3>
+            <p>
+                Attractive interfaces with animations, gradients and interactive effects for better user experience.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Fast Performance</h3>
+            <p>
+                Optimized website speed and smooth transitions improve performance and engagement.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Business Growth</h3>
+            <p>
+                Professional websites help businesses increase visibility, reach customers and grow online.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-box">
+
+        <h2>Contact Information</h2>
+
+        <p><strong>Email:</strong> support@mywebsite.com</p>
+
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+
+        <p><strong>Address:</strong> Bangalore, Karnataka, India</p>
+
+        <p>
+            Contact us for professional website development, UI/UX design and modern responsive web solutions.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    © 2026 My Website | All Rights Reserved
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+// NAVBAR SCROLL EFFECT
+
+window.addEventListener("scroll", function(){
+
+    const header = document.getElementById("header");
+
+    header.classList.toggle("scrolled", window.scrollY > 50);
+
+});
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+// CLOSE MOBILE MENU AFTER CLICK
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+
+});
+
+</script>
+
+</body>
+</html>
